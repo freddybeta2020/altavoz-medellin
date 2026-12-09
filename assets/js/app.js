@@ -61,12 +61,42 @@
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 3. Gestión de registros locales (Opción B - CSV Local)
+  // 3. Tabs del formulario (Local vs Google Forms)
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabLocal = document.getElementById('tabLocal');
+  const tabCloud = document.getElementById('tabCloud');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (tabLocal && tabCloud) {
+        tabLocal.hidden = target !== 'local';
+        tabCloud.hidden = target !== 'cloud';
+      }
+    });
+  });
+
+  // 4. Gestión de registros locales (Opción B - CSV Local)
   const form = document.getElementById('registroForm');
   const feedback = document.getElementById('formFeedback');
   const tableBody = document.getElementById('recordsTableBody');
   const recordsCount = document.getElementById('recordsCount');
   const btnDescargarCsv = document.getElementById('btnDescargarCsvLocal');
+  const btnResetRecords = document.getElementById('btnResetRecords');
+  const recordsSearch = document.getElementById('recordsSearch');
+
+  const nombreInput = document.getElementById('nombre');
+  const telefonoInput = document.getElementById('telefono');
+  const emailInput = document.getElementById('email');
+
+  const errorNombre = document.getElementById('errorNombre');
+  const errorTelefono = document.getElementById('errorTelefono');
+  const errorEmail = document.getElementById('errorEmail');
 
   function loadRecords() {
     try {
@@ -76,7 +106,7 @@
         return [...INITIAL_RECORDS];
       }
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_RECORDS];
+      return Array.isArray(parsed) ? parsed : [...INITIAL_RECORDS];
     } catch {
       return [...INITIAL_RECORDS];
     }
@@ -90,27 +120,102 @@
     }
   }
 
-  function renderRecords(records) {
+  let currentRecords = loadRecords();
+  let searchQuery = '';
+
+  function renderRecords() {
     if (!tableBody || !recordsCount) return;
 
-    tableBody.innerHTML = '';
-    records.forEach((rec) => {
-      const tr = document.createElement('tr');
-      [rec.id, rec.nombre, rec.telefono, rec.email, rec.fecha_registro].forEach((val) => {
-        const td = document.createElement('td');
-        td.textContent = String(val);
-        tr.appendChild(td);
-      });
-      tableBody.appendChild(tr);
-    });
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = q
+      ? currentRecords.filter(
+          (r) =>
+            r.nombre.toLowerCase().includes(q) ||
+            r.telefono.toLowerCase().includes(q) ||
+            r.email.toLowerCase().includes(q)
+        )
+      : currentRecords;
 
-    recordsCount.textContent = `${records.length} ${records.length === 1 ? 'registro' : 'registros'}`;
+    tableBody.innerHTML = '';
+
+    if (filtered.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.textContent = q
+        ? 'No se encontraron registros que coincidan con tu búsqueda.'
+        : 'No hay registros guardados todavía.';
+      td.style.textAlign = 'center';
+      td.style.color = '#94a3b8';
+      tr.appendChild(td);
+      tableBody.appendChild(tr);
+    } else {
+      filtered.forEach((rec) => {
+        const tr = document.createElement('tr');
+        [rec.id, rec.nombre, rec.telefono, rec.email, rec.fecha_registro].forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = String(val);
+          tr.appendChild(td);
+        });
+
+        const actionTd = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-delete-row';
+        delBtn.textContent = '×';
+        delBtn.title = `Eliminar registro de ${rec.nombre}`;
+        delBtn.setAttribute('aria-label', `Eliminar registro de ${rec.nombre}`);
+        delBtn.addEventListener('click', () => {
+          currentRecords = currentRecords.filter((item) => item.id !== rec.id);
+          saveRecords(currentRecords);
+          renderRecords();
+        });
+        actionTd.appendChild(delBtn);
+        tr.appendChild(actionTd);
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    recordsCount.textContent = `${currentRecords.length} ${currentRecords.length === 1 ? 'registro' : 'registros'}`;
   }
 
   function showFeedback(message, type) {
     if (!feedback) return;
     feedback.textContent = message;
     feedback.className = `form-feedback ${type}`;
+  }
+
+  function validateField(input, errorEl, validatorFn, errorMsg) {
+    if (!input || !errorEl) return true;
+    const value = input.value.trim();
+    const ok = validatorFn(value);
+    input.classList.toggle('is-valid', ok);
+    input.classList.toggle('is-invalid', !ok);
+    errorEl.textContent = ok ? '' : errorMsg;
+    return ok;
+  }
+
+  const validators = {
+    nombre: (v) => v.length >= 3,
+    telefono: (v) => /^[0-9+\s()-]{7,15}$/.test(v),
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+  };
+
+  if (nombreInput) {
+    nombreInput.addEventListener('blur', () =>
+      validateField(nombreInput, errorNombre, validators.nombre, 'Ingresa tu nombre completo (mínimo 3 caracteres).')
+    );
+  }
+  if (telefonoInput) {
+    telefonoInput.addEventListener('blur', () =>
+      validateField(telefonoInput, errorTelefono, validators.telefono, 'Ingresa un teléfono válido (7 a 15 dígitos).')
+    );
+  }
+  if (emailInput) {
+    emailInput.addEventListener('blur', () =>
+      validateField(emailInput, errorEmail, validators.email, 'Ingresa un correo electrónico válido.')
+    );
   }
 
   function escapeCsvValue(value) {
@@ -139,67 +244,75 @@
     URL.revokeObjectURL(url);
   }
 
-  let currentRecords = loadRecords();
-  renderRecords(currentRecords);
+  renderRecords();
+
+  if (recordsSearch) {
+    recordsSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRecords();
+    });
+  }
+
+  if (btnResetRecords) {
+    btnResetRecords.addEventListener('click', () => {
+      currentRecords = [...INITIAL_RECORDS];
+      saveRecords(currentRecords);
+      renderRecords();
+      showFeedback('Se restauraron los registros de ejemplo iniciales.', 'success');
+    });
+  }
 
   if (form) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      const nombreInput = document.getElementById('nombre');
-      const telefonoInput = document.getElementById('telefono');
-      const emailInput = document.getElementById('email');
+      const okNombre = validateField(
+        nombreInput,
+        errorNombre,
+        validators.nombre,
+        'Ingresa tu nombre completo (mínimo 3 caracteres).'
+      );
+      const okTelefono = validateField(
+        telefonoInput,
+        errorTelefono,
+        validators.telefono,
+        'Ingresa un teléfono válido (7 a 15 dígitos).'
+      );
+      const okEmail = validateField(
+        emailInput,
+        errorEmail,
+        validators.email,
+        'Ingresa un correo electrónico válido.'
+      );
 
-      const errorNombre = document.getElementById('errorNombre');
-      const errorTelefono = document.getElementById('errorTelefono');
-      const errorEmail = document.getElementById('errorEmail');
-
-      [errorNombre, errorTelefono, errorEmail].forEach((el) => {
-        if (el) el.textContent = '';
-      });
+      if (!okNombre || !okTelefono || !okEmail) {
+        showFeedback('Por favor corrige los campos marcados antes de continuar.', 'error');
+        return;
+      }
 
       const nombre = nombreInput.value.trim();
       const telefono = telefonoInput.value.trim();
       const email = emailInput.value.trim();
 
-      let valid = true;
-
-      if (nombre.length < 3) {
-        errorNombre.textContent = 'Ingresa tu nombre completo (mínimo 3 caracteres).';
-        valid = false;
-      }
-
-      if (!/^[0-9+\s()-]{7,15}$/.test(telefono)) {
-        errorTelefono.textContent = 'Ingresa un teléfono válido (7 a 15 dígitos).';
-        valid = false;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEmail.textContent = 'Ingresa un correo electrónico válido.';
-        valid = false;
-      }
-
-      if (!valid) {
-        showFeedback('Por favor corrige los campos marcados antes de continuar.', 'error');
-        return;
-      }
-
       const nextId = currentRecords.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
       const today = new Date().toISOString().split('T')[0];
 
-      const newRecord = {
+      currentRecords.push({
         id: nextId,
         nombre,
         telefono,
         email,
         fecha_registro: today
-      };
+      });
 
-      currentRecords.push(newRecord);
       saveRecords(currentRecords);
-      renderRecords(currentRecords);
+      renderRecords();
 
       form.reset();
+      [nombreInput, telefonoInput, emailInput].forEach((el) => {
+        if (el) el.classList.remove('is-valid', 'is-invalid');
+      });
+
       showFeedback(`¡Registro guardado con éxito para ${nombre}! Ya puedes descargar el archivo CSV actualizado.`, 'success');
     });
   }

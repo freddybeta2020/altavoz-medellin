@@ -76,7 +76,7 @@
         </div>
 
         <div class="hero-visual reveal">
-          <img src="assets/img/hero-altavoz.svg" alt="Ilustración de ondas sonoras y altavoz representando a Medellín" width="480" height="380">
+          <img src="assets/img/hero-concierto.jpg" alt="Banda emergente tocando al atardecer en Medellín frente al público joven" width="640" height="360">
         </div>
       </div>
     </section>
@@ -88,10 +88,15 @@
           <span class="section-kicker">Sobre el proyecto</span>
           <h2>Quiénes Somos</h2>
         </div>
-        <div class="card card-highlight reveal">
-          <p>
-            <strong>Altavoz Medellín</strong> es una iniciativa académica orientada al desarrollo de una plataforma digital informativa y de registro para visibilizar proyectos musicales, culturales y artísticos emergentes en la ciudad de Medellín. Nuestro propósito es servir como puente tecnológico accesible entre quienes crean cultura en los territorios y la comunidad que busca espacios de encuentro gratuitos y participativos.
-          </p>
+        <div class="about-grid reveal">
+          <div class="card card-highlight">
+            <p>
+              <strong>Altavoz Medellín</strong> es una iniciativa académica orientada al desarrollo de una plataforma digital informativa y de registro para visibilizar proyectos musicales, culturales y artísticos emergentes en la ciudad de Medellín. Nuestro propósito es servir como puente tecnológico accesible entre quienes crean cultura en los territorios y la comunidad que busca espacios de encuentro gratuitos y participativos.
+            </p>
+          </div>
+          <div class="about-media">
+            <img src="assets/img/artistas-medellin.jpg" alt="Músicos jóvenes ensayando en un espacio cultural de Medellín" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -196,10 +201,8 @@
               <li><strong>Cobertura:</strong> Comunas y corregimientos de Medellín</li>
             </ul>
           </div>
-          <div class="location-badge-box" aria-hidden="true">
-            <span class="pin-dot"></span>
-            <strong>Medellín</strong>
-            <small>6.2442° N, 75.5812° W</small>
+          <div class="location-media">
+            <img src="assets/img/medellin-panoramica.jpg" alt="Vista panorámica al atardecer de Medellín y el Valle de Aburrá" loading="lazy">
           </div>
         </div>
       </div>
@@ -268,58 +271,113 @@
         </div>
 
         <div class="form-wrapper reveal">
-          <form id="registroForm" novalidate>
-            <div class="form-group">
-              <label for="nombre">Nombre completo *</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Restrepo Gómez" required autocomplete="name">
-              <small class="error-msg" id="errorNombre"></small>
-            </div>
+          <div class="form-tabs" role="tablist" aria-label="Modo de registro">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="local">
+              Registro Local (CSV)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cloud">
+              Google Forms (Nube)
+            </button>
+          </div>
 
-            <div class="grid-2">
+          <div class="tab-panel is-active" id="tabLocal" role="tabpanel">
+            <form id="registroForm" novalidate>
               <div class="form-group">
-                <label for="telefono">Teléfono / WhatsApp *</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 3001234567" required autocomplete="tel">
-                <small class="error-msg" id="errorTelefono"></small>
+                <label for="nombre">Nombre completo *</label>
+                <div class="input-wrapper">
+                  <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Restrepo Gómez" required autocomplete="name" minlength="3">
+                  <span class="input-status" aria-hidden="true"></span>
+                </div>
+                <small class="field-hint">Ingresa tu nombre y apellido tal como aparecerán en el listado.</small>
+                <small class="error-msg" id="errorNombre"></small>
               </div>
 
-              <div class="form-group">
-                <label for="email">Correo electrónico *</label>
-                <input type="email" id="email" name="email" placeholder="Ej. camila@correo.com" required autocomplete="email">
-                <small class="error-msg" id="errorEmail"></small>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="telefono">Teléfono / WhatsApp *</label>
+                  <div class="input-wrapper">
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 3001234567" required autocomplete="tel" inputmode="tel">
+                    <span class="input-status" aria-hidden="true"></span>
+                  </div>
+                  <small class="field-hint">Número celular de 7 a 15 dígitos.</small>
+                  <small class="error-msg" id="errorTelefono"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Correo electrónico *</label>
+                  <div class="input-wrapper">
+                    <input type="email" id="email" name="email" placeholder="Ej. camila@correo.com" required autocomplete="email">
+                    <span class="input-status" aria-hidden="true"></span>
+                  </div>
+                  <small class="field-hint">Usaremos este correo solo para confirmación.</small>
+                  <small class="error-msg" id="errorEmail"></small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="btnSubmit">
+                  Guardar registro
+                </button>
+                <button type="button" id="btnDescargarCsvLocal" class="btn btn-outline-light">
+                  Descargar registros (CSV)
+                </button>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="local-records-box">
+              <div class="records-header">
+                <div>
+                  <h3>Registros en esta sesión (Opción B - CSV Local)</h3>
+                  <p class="records-note">
+                    En GitHub Pages los registros se guardan en tu navegador (<code>localStorage</code>) y puedes exportarlos a CSV al instante.
+                  </p>
+                </div>
+                <div class="records-controls">
+                  <span class="badge-count" id="recordsCount">2 registros</span>
+                  <button type="button" id="btnResetRecords" class="btn-text-sm" title="Restaurar registros iniciales">
+                    Restaurar ejemplos
+                  </button>
+                </div>
+              </div>
+
+              <div class="records-search-bar">
+                <input type="search" id="recordsSearch" placeholder="Filtrar por nombre, teléfono o correo..." aria-label="Filtrar registros">
+              </div>
+
+              <div class="table-responsive">
+                <table class="records-table" aria-label="Tabla de registros locales">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nombre</th>
+                      <th>Teléfono</th>
+                      <th>Email</th>
+                      <th>Fecha</th>
+                      <th aria-label="Acciones"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="recordsTableBody"></tbody>
+                </table>
               </div>
             </div>
+          </div>
 
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Guardar registro</button>
-              <button type="button" id="btnDescargarCsvLocal" class="btn btn-outline-light">
-                Descargar registros (CSV)
-              </button>
-            </div>
-
-            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-          </form>
-
-          <div class="local-records-box">
-            <div class="records-header">
-              <h3>Registros en esta sesión (Opción B - CSV Local)</h3>
-              <span class="badge-count" id="recordsCount">2 registros</span>
-            </div>
-            <p class="records-note">
-              Nota: Al ejecutarse en GitHub Pages (sitio estático), los registros nuevos se guardan en el navegador (<code>localStorage</code>) y pueden descargarse en CSV. Para almacenamiento centralizado en la nube, consulta la Opción A (Google Forms + Google Sheets).
-            </p>
-            <div class="table-responsive">
-              <table class="records-table" aria-label="Tabla de registros locales">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Teléfono</th>
-                    <th>Email</th>
-                    <th>Fecha</th>
-                  </tr>
-                </thead>
-                <tbody id="recordsTableBody"></tbody>
-              </table>
+          <div class="tab-panel" id="tabCloud" role="tabpanel" hidden>
+            <div class="cloud-guide">
+              <h3>Opción A: Almacenamiento automático en Google Sheets</h3>
+              <p>
+                Para centralizar inscripciones de múltiples usuarios desde cualquier dispositivo en GitHub Pages, conecta un formulario de Google Forms vinculado a Google Sheets:
+              </p>
+              <ol class="cloud-steps">
+                <li>Crea un formulario en <strong>forms.google.com</strong> con los campos <em>Nombre</em>, <em>Teléfono</em> y <em>Correo</em>.</li>
+                <li>En la pestaña <strong>Respuestas</strong>, haz clic en <strong>Vincular a Hojas de cálculo</strong>.</li>
+                <li>Haz clic en <strong>Enviar &gt; Insertar HTML (&lt;&gt;)</strong> y reemplaza este bloque con tu <code>&lt;iframe&gt;</code>.</li>
+              </ol>
+              <div class="cloud-placeholder">
+                <span>Espacio listo para incrustar <code>&lt;iframe src="https://docs.google.com/forms/..."&gt;</code></span>
+              </div>
             </div>
           </div>
         </div>
