@@ -264,16 +264,16 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">Participa</span>
-          <h2>Formulario de Registro</h2>
+          <h2>Inscríbete a Altavoz Medellín</h2>
           <p class="section-subtitle">
-            Completa tus datos mínimos para quedar registrado en <strong>Altavoz Medellín</strong>.
+            Este formulario es una <strong>simulación</strong>: guarda los datos solo en tu navegador y no los envía a ningún servidor.
           </p>
         </div>
 
         <div class="form-wrapper reveal">
           <div class="form-tabs" role="tablist" aria-label="Modo de registro">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="local">
-              Registro Local (CSV)
+              Simulación Local (CSV)
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cloud">
               Google Forms (Nube)
@@ -281,85 +281,83 @@
           </div>
 
           <div class="tab-panel is-active" id="tabLocal" role="tabpanel">
-            <form id="registroForm" novalidate>
-              <div class="form-group">
-                <label for="nombre">Nombre completo *</label>
-                <div class="input-wrapper">
-                  <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Restrepo Gómez" required autocomplete="name" minlength="3">
-                  <span class="input-status" aria-hidden="true"></span>
-                </div>
-                <small class="field-hint">Ingresa tu nombre y apellido tal como aparecerán en el listado.</small>
-                <small class="error-msg" id="errorNombre"></small>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label for="telefono">Teléfono / WhatsApp *</label>
-                  <div class="input-wrapper">
-                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 3001234567" required autocomplete="tel" inputmode="tel">
-                    <span class="input-status" aria-hidden="true"></span>
+            <div class="registro-split">
+              <!-- Columna izquierda: Formulario -->
+              <div class="registro-card-light">
+                <form id="registroForm" novalidate>
+                  <div class="form-group">
+                    <label for="nombre">Nombre completo (usa uno ficticio) *</label>
+                    <div class="input-wrapper">
+                      <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Restrepo (ficticio)" required autocomplete="name" minlength="3">
+                      <span class="input-status" aria-hidden="true"></span>
+                    </div>
+                    <small class="error-msg" id="errorNombre"></small>
                   </div>
-                  <small class="field-hint">Número celular de 7 a 15 dígitos.</small>
-                  <small class="error-msg" id="errorTelefono"></small>
-                </div>
 
-                <div class="form-group">
-                  <label for="email">Correo electrónico *</label>
-                  <div class="input-wrapper">
-                    <input type="email" id="email" name="email" placeholder="Ej. camila@correo.com" required autocomplete="email">
-                    <span class="input-status" aria-hidden="true"></span>
+                  <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp (ficticio) *</label>
+                    <div class="input-wrapper">
+                      <input type="tel" id="telefono" name="telefono" placeholder="Ej. 3001234567" required autocomplete="tel" inputmode="tel">
+                      <span class="input-status" aria-hidden="true"></span>
+                    </div>
+                    <small class="error-msg" id="errorTelefono"></small>
                   </div>
-                  <small class="field-hint">Usaremos este correo solo para confirmación.</small>
-                  <small class="error-msg" id="errorEmail"></small>
-                </div>
+
+                  <div class="form-group">
+                    <label for="email">Correo electrónico (ficticio) *</label>
+                    <div class="input-wrapper">
+                      <input type="email" id="email" name="email" placeholder="Ej. camila@ejemplo.edu.co" required autocomplete="email">
+                      <span class="input-status" aria-hidden="true"></span>
+                    </div>
+                    <small class="error-msg" id="errorEmail"></small>
+                  </div>
+
+                  <button type="submit" class="btn btn-gradient btn-block" id="btnSubmit">
+                    Enviar inscripción
+                  </button>
+
+                  <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+                  <div class="privacy-notice">
+                    No escribas datos personales reales. Si repites la misma inscripción, el sistema la reconoce y no la duplica.
+                  </div>
+                </form>
               </div>
 
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary" id="btnSubmit">
-                  Guardar registro
-                </button>
-                <button type="button" id="btnDescargarCsvLocal" class="btn btn-outline-light">
-                  Descargar registros (CSV)
-                </button>
-              </div>
-
-              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-            </form>
-
-            <div class="local-records-box">
-              <div class="records-header">
-                <div>
-                  <h3>Registros en esta sesión (Opción B - CSV Local)</h3>
-                  <p class="records-note">
-                    En GitHub Pages los registros se guardan en tu navegador (<code>localStorage</code>) y puedes exportarlos a CSV al instante.
-                  </p>
+              <!-- Columna derecha: Tabla y acciones -->
+              <div class="registro-records-panel">
+                <div class="records-header">
+                  <h3 id="recordsCountTitle">Inscripciones de práctica: 2</h3>
+                  <input type="search" id="recordsSearch" class="records-search-input" placeholder="Filtrar..." aria-label="Filtrar inscripciones">
                 </div>
-                <div class="records-controls">
-                  <span class="badge-count" id="recordsCount">2 registros</span>
-                  <button type="button" id="btnResetRecords" class="btn-text-sm" title="Restaurar registros iniciales">
-                    Restaurar ejemplos
+
+                <div class="table-responsive table-light-card">
+                  <table class="records-table records-table-light" aria-label="Tabla de inscripciones de práctica">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Contacto</th>
+                        <th>Estado</th>
+                        <th aria-label="Acciones"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="recordsTableBody"></tbody>
+                  </table>
+                </div>
+
+                <div class="records-actions-bar">
+                  <button type="button" id="btnDescargarCsvLocal" class="btn btn-dark-solid">
+                    Descargar listado (CSV para Excel)
+                  </button>
+                  <button type="button" id="btnResetRecords" class="btn btn-outline-light">
+                    Borrar práctica
                   </button>
                 </div>
-              </div>
 
-              <div class="records-search-bar">
-                <input type="search" id="recordsSearch" placeholder="Filtrar por nombre, teléfono o correo..." aria-label="Filtrar registros">
-              </div>
-
-              <div class="table-responsive">
-                <table class="records-table" aria-label="Tabla de registros locales">
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>Nombre</th>
-                      <th>Teléfono</th>
-                      <th>Email</th>
-                      <th>Fecha</th>
-                      <th aria-label="Acciones"></th>
-                    </tr>
-                  </thead>
-                  <tbody id="recordsTableBody"></tbody>
-                </table>
+                <p class="records-caption">
+                  GitHub Pages solo publica archivos estáticos, por eso el listado se baja como archivo; una solución real necesitaría un almacén privado y una función de aviso.
+                </p>
               </div>
             </div>
           </div>

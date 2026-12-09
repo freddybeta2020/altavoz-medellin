@@ -5,19 +5,19 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'altavoz_medellin_inscritos_v1';
+  const STORAGE_KEY = 'altavoz_medellin_inscritos_v2';
 
   const INITIAL_RECORDS = [
     {
       id: 1,
-      nombre: 'EJEMPLO - Mateo Londoño Vargas',
+      nombre: 'EJEMPLO - Mateo Londoño',
       telefono: '3001112233',
       email: 'ejemplo.mateo@correo.edu.co',
       fecha_registro: '2026-12-01'
     },
     {
       id: 2,
-      nombre: 'EJEMPLO - Valentina Zapata Ríos',
+      nombre: 'EJEMPLO - Valentina Zapata',
       telefono: '3114445566',
       email: 'ejemplo.valentina@correo.edu.co',
       fecha_registro: '2026-12-02'
@@ -61,7 +61,7 @@
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 3. Tabs del formulario (Local vs Google Forms)
+  // 3. Tabs del formulario (Simulación Local vs Google Forms)
   const tabButtons = document.querySelectorAll('.tab-btn');
   const tabLocal = document.getElementById('tabLocal');
   const tabCloud = document.getElementById('tabCloud');
@@ -81,11 +81,11 @@
     });
   });
 
-  // 4. Gestión de registros locales (Opción B - CSV Local)
+  // 4. Gestión de registros locales (Opción B - Simulación CSV)
   const form = document.getElementById('registroForm');
   const feedback = document.getElementById('formFeedback');
   const tableBody = document.getElementById('recordsTableBody');
-  const recordsCount = document.getElementById('recordsCount');
+  const recordsCountTitle = document.getElementById('recordsCountTitle');
   const btnDescargarCsv = document.getElementById('btnDescargarCsvLocal');
   const btnResetRecords = document.getElementById('btnResetRecords');
   const recordsSearch = document.getElementById('recordsSearch');
@@ -97,6 +97,10 @@
   const errorNombre = document.getElementById('errorNombre');
   const errorTelefono = document.getElementById('errorTelefono');
   const errorEmail = document.getElementById('errorEmail');
+
+  function formatId(num) {
+    return `I${String(num).padStart(3, '0')}`;
+  }
 
   function loadRecords() {
     try {
@@ -124,7 +128,7 @@
   let searchQuery = '';
 
   function renderRecords() {
-    if (!tableBody || !recordsCount) return;
+    if (!tableBody || !recordsCountTitle) return;
 
     const q = searchQuery.trim().toLowerCase();
     const filtered = q
@@ -141,30 +145,46 @@
     if (filtered.length === 0) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 6;
+      td.colSpan = 5;
       td.textContent = q
-        ? 'No se encontraron registros que coincidan con tu búsqueda.'
-        : 'No hay registros guardados todavía.';
+        ? 'No se encontraron inscripciones que coincidan.'
+        : 'No hay inscripciones de práctica registradas.';
       td.style.textAlign = 'center';
-      td.style.color = '#94a3b8';
+      td.style.color = '#64748b';
       tr.appendChild(td);
       tableBody.appendChild(tr);
     } else {
       filtered.forEach((rec) => {
         const tr = document.createElement('tr');
-        [rec.id, rec.nombre, rec.telefono, rec.email, rec.fecha_registro].forEach((val) => {
-          const td = document.createElement('td');
-          td.textContent = String(val);
-          tr.appendChild(td);
-        });
+
+        const tdId = document.createElement('td');
+        const strongId = document.createElement('strong');
+        strongId.textContent = formatId(rec.id);
+        tdId.appendChild(strongId);
+        tr.appendChild(tdId);
+
+        const tdNombre = document.createElement('td');
+        tdNombre.textContent = rec.nombre;
+        tr.appendChild(tdNombre);
+
+        const tdContacto = document.createElement('td');
+        tdContacto.textContent = `${rec.telefono} · ${rec.email}`;
+        tr.appendChild(tdContacto);
+
+        const tdEstado = document.createElement('td');
+        const pill = document.createElement('span');
+        pill.className = 'status-pill';
+        pill.textContent = 'Guardada · aviso simulado enviado';
+        tdEstado.appendChild(pill);
+        tr.appendChild(tdEstado);
 
         const actionTd = document.createElement('td');
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn-delete-row';
         delBtn.textContent = '×';
-        delBtn.title = `Eliminar registro de ${rec.nombre}`;
-        delBtn.setAttribute('aria-label', `Eliminar registro de ${rec.nombre}`);
+        delBtn.title = `Eliminar inscripción de ${rec.nombre}`;
+        delBtn.setAttribute('aria-label', `Eliminar inscripción de ${rec.nombre}`);
         delBtn.addEventListener('click', () => {
           currentRecords = currentRecords.filter((item) => item.id !== rec.id);
           saveRecords(currentRecords);
@@ -177,7 +197,7 @@
       });
     }
 
-    recordsCount.textContent = `${currentRecords.length} ${currentRecords.length === 1 ? 'registro' : 'registros'}`;
+    recordsCountTitle.textContent = `Inscripciones de práctica: ${currentRecords.length}`;
   }
 
   function showFeedback(message, type) {
@@ -204,7 +224,7 @@
 
   if (nombreInput) {
     nombreInput.addEventListener('blur', () =>
-      validateField(nombreInput, errorNombre, validators.nombre, 'Ingresa tu nombre completo (mínimo 3 caracteres).')
+      validateField(nombreInput, errorNombre, validators.nombre, 'Ingresa un nombre (mínimo 3 caracteres).')
     );
   }
   if (telefonoInput) {
@@ -229,7 +249,7 @@
   function downloadCsv(records) {
     const header = 'id,nombre,telefono,email,fecha_registro';
     const rows = records.map((r) =>
-      [r.id, r.nombre, r.telefono, r.email, r.fecha_registro].map(escapeCsvValue).join(',')
+      [formatId(r.id), r.nombre, r.telefono, r.email, r.fecha_registro].map(escapeCsvValue).join(',')
     );
     const csvContent = '\uFEFF' + [header, ...rows].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -255,10 +275,10 @@
 
   if (btnResetRecords) {
     btnResetRecords.addEventListener('click', () => {
-      currentRecords = [...INITIAL_RECORDS];
+      currentRecords = [];
       saveRecords(currentRecords);
       renderRecords();
-      showFeedback('Se restauraron los registros de ejemplo iniciales.', 'success');
+      showFeedback('Práctica borrada. Puedes registrar nuevas inscripciones de prueba.', 'warning');
     });
   }
 
@@ -270,7 +290,7 @@
         nombreInput,
         errorNombre,
         validators.nombre,
-        'Ingresa tu nombre completo (mínimo 3 caracteres).'
+        'Ingresa un nombre (mínimo 3 caracteres).'
       );
       const okTelefono = validateField(
         telefonoInput,
@@ -294,6 +314,21 @@
       const telefono = telefonoInput.value.trim();
       const email = emailInput.value.trim();
 
+      // Detección de duplicados (por correo o combinación nombre + teléfono)
+      const duplicate = currentRecords.find(
+        (r) =>
+          r.email.toLowerCase() === email.toLowerCase() ||
+          (r.nombre.toLowerCase() === nombre.toLowerCase() && r.telefono === telefono)
+      );
+
+      if (duplicate) {
+        showFeedback(
+          `Inscripción ${formatId(duplicate.id)} ya estaba registrada. El sistema la reconoció y no la duplicó.`,
+          'warning'
+        );
+        return;
+      }
+
       const nextId = currentRecords.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
       const today = new Date().toISOString().split('T')[0];
 
@@ -313,7 +348,10 @@
         if (el) el.classList.remove('is-valid', 'is-invalid');
       });
 
-      showFeedback(`¡Registro guardado con éxito para ${nombre}! Ya puedes descargar el archivo CSV actualizado.`, 'success');
+      showFeedback(
+        `Inscripción ${formatId(nextId)} guardada. Solo se guardó en tu navegador: esta página no envía datos a ningún servidor.`,
+        'success'
+      );
     });
   }
 
