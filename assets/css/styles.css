@@ -840,6 +840,12 @@ code {
 
 .records-table-light {
   color: var(--text-main);
+  font-size: 0.82rem;
+}
+
+.records-table-light th,
+.records-table-light td {
+  padding: 0.6rem 0.65rem;
 }
 
 .records-table-light th {
@@ -851,17 +857,19 @@ code {
 .records-table-light td {
   border-bottom: 1px solid #e2e8f0;
   vertical-align: middle;
+  word-break: break-word;
 }
 
 .status-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   background-color: #dcfce7;
   color: #166534;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  white-space: nowrap;
+  padding: 0.25rem 0.55rem;
+  border-radius: 10px;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .records-actions-bar {
@@ -893,7 +901,7 @@ code {
   }
 
   .registro-split {
-    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-columns: 0.82fr 1.18fr;
   }
 }
 

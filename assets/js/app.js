@@ -87,7 +87,6 @@
   const tableBody = document.getElementById('recordsTableBody');
   const recordsCountTitle = document.getElementById('recordsCountTitle');
   const btnDescargarCsv = document.getElementById('btnDescargarCsvLocal');
-  const btnResetRecords = document.getElementById('btnResetRecords');
   const recordsSearch = document.getElementById('recordsSearch');
 
   const nombreInput = document.getElementById('nombre');
@@ -270,15 +269,6 @@
     recordsSearch.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderRecords();
-    });
-  }
-
-  if (btnResetRecords) {
-    btnResetRecords.addEventListener('click', () => {
-      currentRecords = [];
-      saveRecords(currentRecords);
-      renderRecords();
-      showFeedback('Práctica borrada. Puedes registrar nuevas inscripciones de prueba.', 'warning');
     });
   }
 
