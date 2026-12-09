@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1423 >>
+stream
+0.06 0.09 0.16 rg 0 540 612 252 re f
+0.98 0.45 0.09 rg 0 532 612 8 re f
+0.97 0.98 0.99 rg 42 130 528 360 re f
+0.06 0.09 0.16 rg 0 0 612 80 re f
+BT /F2 11 Tf 0.06 0.73 0.51 rg 48 725 Td (PROYECTO ACADEMICO UNIVERSITARIO) Tj ET
+BT /F2 34 Tf 1.00 1.00 1.00 rg 48 670 Td (ALTAVOZ MEDELLIN) Tj ET
+BT /F1 16 Tf 0.80 0.84 0.88 rg 48 632 Td (Amplificamos el talento emergente de nuestra ciudad) Tj ET
+BT /F2 13 Tf 0.98 0.45 0.09 rg 68 445 Td (MENSAJE PRINCIPAL) Tj ET
+BT /F1 13 Tf 0.06 0.09 0.16 rg 68 420 Td (Conectamos musicos, colectivos y publico joven en un solo) Tj ET
+BT /F1 13 Tf 0.06 0.09 0.16 rg 68 400 Td (espacio digital y comunitario para impulsar la cultura local.) Tj ET
+BT /F2 12 Tf 0.06 0.73 0.51 rg 68 345 Td (FECHA DEL ENCUENTRO \(EJEMPLO\)) Tj ET
+BT /F1 13 Tf 0.06 0.09 0.16 rg 68 323 Td (Sabado 20 de marzo de 2027 | 2:00 p.m. - 7:00 p.m.) Tj ET
+BT /F2 12 Tf 0.06 0.73 0.51 rg 68 275 Td (LUGAR) Tj ET
+BT /F2 13 Tf 0.06 0.09 0.16 rg 68 253 Td (Medellin, Antioquia - Colombia) Tj ET
+BT /F1 11 Tf 0.28 0.33 0.41 rg 68 233 Td (\(Escenario sugerido de ejemplo: Zona Norte / Teatro al Aire Libre\)) Tj ET
+BT /F2 12 Tf 0.98 0.45 0.09 rg 68 175 Td (REGISTRO GRATUITO EN LINEA) Tj ET
+BT /F1 12 Tf 0.06 0.09 0.16 rg 68 155 Td (Ingresa a la plataforma web y completa tu nombre, telefono y correo.) Tj ET
+BT /F1 11 Tf 0.80 0.84 0.88 rg 48 36 Td (Altavoz Medellin | MVP GitHub Pages | Material Promocional de Ejemplo) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1925
+%%EOF

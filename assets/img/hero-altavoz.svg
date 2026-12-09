@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="480" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="80" y1="90" x2="360" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="380" rx="24" fill="url(#bgGrad)" stroke="#334155" stroke-width="1.5"/>
+  <!-- Abstract Medellín mountains silhouette -->
+  <path d="M0 310 L85 245 L165 280 L255 215 L350 265 L430 225 L480 255 L480 380 L0 380 Z" fill="#0B1220" opacity="0.85"/>
+  <path d="M0 335 L110 285 L210 315 L310 270 L410 305 L480 280 L480 380 L0 380 Z" fill="#1E293B" opacity="0.6"/>
+  <!-- Equalizer bars -->
+  <rect x="64" y="160" width="14" height="72" rx="7" fill="#10B981" opacity="0.85"/>
+  <rect x="88" y="130" width="14" height="102" rx="7" fill="#10B981"/>
+  <rect x="112" y="175" width="14" height="57" rx="7" fill="#38BDF8" opacity="0.9"/>
+  <!-- Megaphone / Altavoz core -->
+  <path d="M150 205 V155 C150 144 159 135 170 135 H215 L305 85 V275 L215 225 H170 C159 225 150 216 150 205 Z" fill="url(#accentGrad)"/>
+  <path d="M182 225 L196 270 C198 276 204 280 210 280 H224 C229 280 233 275 231 270 L216 225 Z" fill="#EA580C"/>
+  <!-- Sound waves -->
+  <path d="M335 140 C355 160 355 200 335 220" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+  <path d="M368 115 C400 148 400 212 368 245" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M402 92 C445 138 445 222 402 268" stroke="#F97316" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <!-- Badge -->
+  <rect x="32" y="28" width="176" height="32" rx="16" fill="#0F172A" stroke="#334155"/>
+  <circle cx="52" cy="44" r="5" fill="#10B981"/>
+  <text x="66" y="49" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">ALTAVOZ MEDELLÍN</text>
+</svg>
